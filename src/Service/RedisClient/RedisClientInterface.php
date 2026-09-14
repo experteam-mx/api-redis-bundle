@@ -104,4 +104,9 @@ interface RedisClientInterface
      * @return int
      */
     public function exists(string $key): int;
+
+    /**
+     * @return bool
+     */
+    public function hasStreamComputeConnection(): bool;
 }

@@ -3,7 +3,7 @@
     <services>
         <service id="api_redis.client" class="Experteam\ApiRedisBundle\Service\RedisClient\RedisClient" public="true">
             <argument key="$redis" type="service" id="Redis"/>
-            <argument key="$redisStreamCompute" type="service" id="RedisStreamCompute"/>
+            <argument key="$redisStreamCompute" type="service" id="snc_redis.redis_stream_compute" on-invalid="null"/>
             <argument key="$serializer" type="service" id="Symfony\Component\Serializer\SerializerInterface"/>
         </service>
         <service id="Experteam\ApiRedisBundle\Service\RedisClient\RedisClientInterface" alias="api_redis.client"/>
@@ -19,7 +19,6 @@
         <service id="Experteam\ApiRedisBundle\Service\RedisTransport\RedisTransportInterface" alias="api_redis.transport"/>
 
         <service id="Redis" alias="snc_redis.default"/>
-        <service id="RedisStreamCompute" alias="snc_redis.redis_stream_compute"/>
 
         <service id="api_redis.check_data_command" class="Experteam\ApiRedisBundle\Command\CheckDataCommand">
             <argument key="$parameterBag" type="service" id="Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface"/>

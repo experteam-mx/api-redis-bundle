@@ -30,7 +30,11 @@ class RedisPingCommand extends Command
     {
         $connections = ['default' => [false]];
         if ($input->getOption('stream-compute')) {
-            $connections['redis_stream_compute'] = [true];
+            if ($this->redisClient->hasStreamComputeConnection()) {
+                $connections['redis_stream_compute'] = [true];
+            } else {
+                $output->writeln('<comment>StreamCompute Redis connection is not configured. Skipping.</comment>');
+            }
         }
 
         $ok = true;

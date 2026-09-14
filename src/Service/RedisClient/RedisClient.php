@@ -11,7 +11,7 @@ class RedisClient implements RedisClientInterface
 {
     public function __construct(
         private readonly Redis               $redis,
-        private readonly Redis               $redisStreamCompute,
+        private readonly ?Redis              $redisStreamCompute,
         private readonly SerializerInterface $serializer
     )
     {
@@ -171,6 +171,10 @@ class RedisClient implements RedisClientInterface
      */
     public function command(string $commandID, array $arguments = [], bool $isStreamCompute = false): array
     {
+        if ($isStreamCompute && is_null($this->redisStreamCompute)) {
+            return [true, 'Stream compute Redis connection is not configured'];
+        }
+
         try {
             $redis = $isStreamCompute ? $this->redisStreamCompute : $this->redis;
             $reflectionMethod = new ReflectionMethod(get_class($redis), 'rawCommand');
@@ -191,5 +195,10 @@ class RedisClient implements RedisClientInterface
     public function exists(string $key): int
     {
         return $this->redis->exists($key);
+    }
+
+    public function hasStreamComputeConnection(): bool
+    {
+        return !is_null($this->redisStreamCompute);
     }
 }
