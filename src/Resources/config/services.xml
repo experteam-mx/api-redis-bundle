@@ -49,7 +49,7 @@
         <service id="Experteam\ApiRedisBundle\Service\RedisTransportV2\RedisTransportV2Interface" alias="api_redis.transport.v2"/>
 
         <service id="api_redis.translatable.normalizer" class="Experteam\ApiRedisBundle\Serializer\TranslatableNormalizer">
-            <argument key="$normalizer" type="service" id="Symfony\Component\Serializer\Normalizer\ObjectNormalizer"/>
+            <argument key="$normalizer" type="service" id="serializer.normalizer.object"/>
             <argument key="$manager" type="service" id="Doctrine\ORM\EntityManagerInterface"/>
             <tag name="serializer.normalizer"/>
         </service>
