@@ -25,5 +25,5 @@ interface RedisTransportInterface
      * @param array $entities
      * @param array $ids
      */
-    public function restoreMessages(string $dateFrom, string $dateTo = null, array $entities = [], array $ids = []);
+    public function restoreMessages(string $dateFrom, ?string $dateTo = null, array $entities = [], array $ids = []);
 }

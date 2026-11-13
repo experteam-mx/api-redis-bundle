@@ -67,7 +67,7 @@ class RedisTransport implements RedisTransportInterface
      * @param array|null $groups
      * @return string
      */
-    protected function serializeWithCircularRefHandler($object, array $groups = null): string
+    protected function serializeWithCircularRefHandler($object, ?array $groups = null): string
     {
         $context = [
             'circular_reference_handler' => function ($object) {
@@ -197,7 +197,7 @@ class RedisTransport implements RedisTransportInterface
      * @param array $entities
      * @param array $ids
      */
-    public function restoreMessages(string $dateFrom, string $dateTo = null, array $entities = [], array $ids = [])
+    public function restoreMessages(string $dateFrom, ?string $dateTo = null, array $entities = [], array $ids = [])
     {
         $entitiesConfig = $this->getEntitiesConfig();
         $createdAtFrom = DateTime::createFromFormat('Y-m-d H:i:s', $dateFrom);

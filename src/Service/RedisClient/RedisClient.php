@@ -40,7 +40,7 @@ class RedisClient implements RedisClientInterface
      * @param bool $serialize
      * @param string[]|null $serializeGroups
      */
-    public function set(string $key, $data, bool $serialize = true, array $serializeGroups = null)
+    public function set(string $key, $data, bool $serialize = true, ?array $serializeGroups = null)
     {
         $serializeGroups = !is_null($serializeGroups) ? ['groups' => $serializeGroups] : [];
         $data = $serialize ? $this->serializer->serialize($data, 'json', $serializeGroups) : $data;
@@ -66,7 +66,7 @@ class RedisClient implements RedisClientInterface
      * @param bool $serialize
      * @param string[]|null $serializeGroups
      */
-    public function hset(string $key, $field, $data, bool $serialize = true, array $serializeGroups = null)
+    public function hset(string $key, $field, $data, bool $serialize = true, ?array $serializeGroups = null)
     {
         $serializeGroups = !is_null($serializeGroups) ? ['groups' => $serializeGroups] : [];
         $data = $serialize ? $this->serializer->serialize($data, 'json', $serializeGroups) : $data;
@@ -120,7 +120,7 @@ class RedisClient implements RedisClientInterface
      * @param bool $serialize
      * @param string[]|null $serializeGroups
      */
-    public function setex(string $key, int $seconds, $data, bool $serialize = true, array $serializeGroups = null)
+    public function setex(string $key, int $seconds, $data, bool $serialize = true, ?array $serializeGroups = null)
     {
         $serializeGroups = !is_null($serializeGroups) ? ['groups' => $serializeGroups] : [];
         $data = $serialize ? $this->serializer->serialize($data, 'json', $serializeGroups) : $data;
@@ -139,7 +139,7 @@ class RedisClient implements RedisClientInterface
      * @param string|null $pattern
      * @return array
      */
-    public function keys(string $pattern = null)
+    public function keys(?string $pattern = null)
     {
         return $this->redis->keys($pattern);
     }

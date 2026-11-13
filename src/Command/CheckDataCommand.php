@@ -43,7 +43,7 @@ class CheckDataCommand extends Command
         parent::__construct();
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->setName('experteam:redis:check:data')

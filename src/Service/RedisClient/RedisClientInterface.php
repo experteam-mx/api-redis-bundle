@@ -11,7 +11,7 @@ interface RedisClientInterface
      * @param string[]|null $serializeGroups
      * @return mixed
      */
-    public function set(string $key, $data, bool $serialize = true, array $serializeGroups = null);
+    public function set(string $key, $data, bool $serialize = true, ?array $serializeGroups = null);
 
     /**
      * @param string $key
@@ -29,7 +29,7 @@ interface RedisClientInterface
      * @param string[]|null $serializeGroups
      * @return mixed
      */
-    public function hset(string $key, $field, $data, bool $serialize = true, array $serializeGroups = null);
+    public function hset(string $key, $field, $data, bool $serialize = true, ?array $serializeGroups = null);
 
     /**
      * @param string $key
@@ -68,7 +68,7 @@ interface RedisClientInterface
      * @param string[]|null $serializeGroups
      * @return mixed
      */
-    public function setex(string $key, int $seconds, $data, bool $serialize = true, array $serializeGroups = null);
+    public function setex(string $key, int $seconds, $data, bool $serialize = true, ?array $serializeGroups = null);
 
     /**
      * @param array|string $keys
@@ -78,7 +78,7 @@ interface RedisClientInterface
     /**
      * @param string|null $pattern
      */
-    public function keys(string $pattern = null);
+    public function keys(?string $pattern = null);
 
     /**
      * @param string $key

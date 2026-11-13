@@ -23,7 +23,7 @@ class RefreshCommand extends Command
         parent::__construct();
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this->setName('experteam:redis:refresh')
             ->setDescription('Refresh Redis data and queues')
