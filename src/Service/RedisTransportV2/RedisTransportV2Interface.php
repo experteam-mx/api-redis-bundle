@@ -8,7 +8,11 @@ interface RedisTransportV2Interface
 
     public function getEntitiesConfig(): array;
 
-    public function restoreData(array $entities = []): ?array;
+    /**
+     * @param array $entities
+     * @return array{0: ?string[], 1: ?string[]}
+     */
+    public function restoreData(array $entities = []): array;
 
     public function restoreMessages(string $dateFrom, ?string $dateTo = null, array $entities = [], array $ids = []): void;
 

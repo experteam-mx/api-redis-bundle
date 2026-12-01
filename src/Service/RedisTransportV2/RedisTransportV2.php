@@ -135,7 +135,7 @@ class RedisTransportV2 implements RedisTransportV2Interface
         }
     }
 
-    public function restoreData(array $entities = []): ?array
+    public function restoreData(array $entities = []): array
     {
         $areEntitiesEmpty = empty($entities);
         $appPrefix = $this->parameterBag->get('app.prefix');
@@ -147,10 +147,11 @@ class RedisTransportV2 implements RedisTransportV2Interface
         $entitiesConfig = $this->getEntitiesConfig();
 
         if (empty($entitiesConfig)) {
-            return null;
+            return [null, null];
         }
 
         $keysNotGenerated = [];
+        $emptyKeys = [];
 
         foreach ($entitiesConfig as $entityConfig) {
             $class = $entityConfig['class'];
@@ -177,11 +178,16 @@ class RedisTransportV2 implements RedisTransportV2Interface
                     if ($isNullSaveSuffixMethod && $this->redisClient->exists($key) === 0) {
                         $keysNotGenerated[] = $key;
                     }
+                } elseif ($isNullSaveSuffixMethod) {
+                    $emptyKeys[] = $key;
                 }
             }
         }
 
-        return (empty($keysNotGenerated) ? null : $keysNotGenerated);
+        return [
+            (empty($keysNotGenerated) ? null : $keysNotGenerated),
+            (empty($emptyKeys) ? null : $emptyKeys)
+        ];
     }
 
     private function deleteRedisKeys(string $pattern): void

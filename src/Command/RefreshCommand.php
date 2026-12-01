@@ -58,7 +58,11 @@ class RefreshCommand extends Command
 
         if ($input->getOption('save')) {
             $ui->text("<info>> Refreshing data structures...</info>");
-            $keysNotGenerated = $this->redisTransport->restoreData($entities);
+            [$keysNotGenerated, $emptyKeys] = $this->redisTransport->restoreData($entities);
+
+            if (!is_null($emptyKeys)) {
+                $ui->warning('The following redis keys were not generated (empty data) => "' . implode(', ', $emptyKeys) . '".');
+            }
 
             if (!is_null($keysNotGenerated)) {
                 $ui->error('The following redis keys were not generated => "' . implode(', ', $keysNotGenerated) . '".');
