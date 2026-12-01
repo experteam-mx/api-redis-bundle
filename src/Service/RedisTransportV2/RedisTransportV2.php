@@ -173,10 +173,10 @@ class RedisTransportV2 implements RedisTransportV2Interface
                     foreach ($objects as $object) {
                         $this->save($entityConfig, $object);
                     }
-                }
 
-                if ($isNullSaveSuffixMethod && $this->redisClient->exists($key) === 0) {
-                    $keysNotGenerated[] = $key;
+                    if ($isNullSaveSuffixMethod && $this->redisClient->exists($key) === 0) {
+                        $keysNotGenerated[] = $key;
+                    }
                 }
             }
         }
